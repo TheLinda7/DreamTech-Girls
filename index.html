@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mixité numérique</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4c1d95, #9d174d, #1d4ed8);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(120,119,198,0.3), rgba(255,255,255,0));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #c084fc, #ec4899, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #c084fc, #ec4899, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .meta {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: rgba(255,255,255,0.88);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ec4899;
+      color: white;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(to right, #9333ea, #ec4899);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .faq-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .faq-item h4 {
+      margin-bottom: 8px;
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-box form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 10px;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <header>
+      <h1>DreamTech Girls</h1>
+      <nav>
+        <a href="#agenda">Agenda</a>
+        <a href="#formations">Formations</a>
+        <a href="#opportunites">Opportunités</a>
+        <a href="#ressources">Ressources</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Explore le numérique au féminin</h2>
+      <p>
+        Découvre des événements, formations, opportunités et ressources inspirantes
+        pour t’aider à trouver ta place dans les métiers du numérique.
+      </p>
+    </section>
+
+    <section id="agenda">
+      <div class="container">
+        <h2 class="section-title">🔥 L'Agenda</h2>
+        <p class="section-subtitle">Découvrez nos prochains événements et ateliers tech</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="badge">Bientôt !</span>
+            <h3>Elles bougent pour demain chez Akkodis</h3>
+            <div class="meta">26 mars 2026 • Schiltigheim</div>
+            <p>Découvrez les métiers tech chez Akkodis et rencontrez des professionnelles inspirantes !</p>
+            <a class="btn" href="https://www.ellesbougent.com/actions/grands-rendez-vous/elles-bougent-pour-demain-2026-39/" target="_blank">Voir plus</a>
+          </div>
+
+          <div class="card">
+            <h3>Challenge InnovaTech</h3>
+            <div class="meta">9 avril 2026 • Strasbourg</div>
+            <p>Participez au challenge InnovaTech 2026 en Alsace et relevez des défis tech passionnants !</p>
+            <a class="btn" href="https://www.ellesbougent.com/actions/grands-rendez-vous/challenge-innovatech-2026-38/challenge-innovatech-2026-alsace-6935/" target="_blank">Voir plus</a>
+          </div>
+
+          <div class="card">
+            <h3>Semaine NSI</h3>
+            <div class="meta">Édition 25/26 • Bas-Rhin</div>
+            <p>KidsLab spécial robots et escape game ! Une semaine pour découvrir les sciences du numérique de manière ludique.</p>
+            <a class="btn" href="https://www.semaine-nsi.fr/events/kidslab-special-robots-et-escape-game/" target="_blank">Voir plus</a>
+          </div>
+
+          <div class="card">
+            <h3>Les Cigognes - Stage</h3>
+            <div class="meta">Inscriptions Printemps 2026 • Alsace</div>
+            <p>Stage pour découvrir les mathématiques et l'informatique de manière interactive et passionnante.</p>
+            <a class="btn" href="https://iecl.univ-lorraine.fr/cigognes/" target="_blank">Voir plus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formations">
+      <div class="container">
+        <h2 class="section-title">💻 Formations</h2>
+        <p class="section-subtitle">Des formations adaptées à tous les niveaux</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Girls Can Code</h3>
+            <div class="meta">Stage</div>
+            <p>Des stages d'informatique pour les filles ! Apprenez à coder dans une ambiance bienveillante et ludique.</p>
+            <a class="btn" href="https://girlscancode.fr/events/" target="_blank">Découvrir</a>
+          </div>
+
+          <div class="card">
+            <h3>Amazon Future Engineer</h3>
+            <div class="meta">En ligne</div>
+            <p>Programme en ligne pour découvrir les métiers de l'ingénierie informatique et développer tes compétences tech.</p>
+            <a class="btn" href="https://www.amazonfutureengineer.fr/" target="_blank">Découvrir</a>
+          </div>
+
+          <div class="card">
+            <h3>Algoréa</h3>
+            <div class="meta">Apprentissage IA en ligne</div>
+            <p>Parcours interactif pour apprendre l'intelligence artificielle de manière progressive et ludique.</p>
+            <a class="btn" href="https://parcours.algorea.org/fr/a/intelligence-artificielle;pa=0" target="_blank">Découvrir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="opportunites">
+      <div class="container">
+        <h2 class="section-title">🌟 Opportunités</h2>
+        <p class="section-subtitle">Bourses, événements et rencontres pour découvrir les métiers tech</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Les Rencontres Déclics</h3>
+            <div class="meta">Lycée</div>
+            <p>Des rencontres inspirantes entre lycéennes et femmes scientifiques pour découvrir les métiers de la recherche et de l'ingénierie.</p>
+            <a class="btn" href="https://www.cerclefser.org/fr/declics/" target="_blank">Voir plus</a>
+          </div>
+
+          <div class="card">
+            <h3>Le Trophée Excellencia</h3>
+            <div class="meta">Bourse EPITA</div>
+            <p>Bourse d'excellence pour les lycéennes motivées par les métiers du numérique. Candidatez pour rejoindre l'EPITA !</p>
+            <a class="btn" href="https://www.epita.fr/trophee-excellencia/" target="_blank">Voir plus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ressources">
+      <div class="container">
+        <h2 class="section-title">📚 Ressources Inspirantes</h2>
+        <p class="section-subtitle">Découvrez des contenus inspirants et des communautés bienveillantes</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Les Décodeuses du numérique</h3>
+            <div class="meta">BD CNRS</div>
+            <p>Bande dessinée inspirante qui met en lumière les femmes pionnières du numérique. Une lecture passionnante !</p>
+            <a class="btn" href="https://www.ins2i.cnrs.fr/fr/les-decodeuses-du-numerique" target="_blank">Lire</a>
+          </div>
+
+          <div class="card">
+            <h3>Becomtech</h3>
+            <div class="meta">Association</div>
+            <p>Association qui promeut la mixité et la diversité dans les métiers du numérique. Rejoignez la communauté !</p>
+            <a class="btn" href="https://becomtech.fr/" target="_blank">Découvrir</a>
+          </div>
+
+          <div class="card">
+            <h3>Blog Ada Tech School</h3>
+            <div class="meta">Blog Inspiration</div>
+            <p>Découvrez des articles inspirants sur l'apprentissage de la programmation et les parcours dans la tech.</p>
+            <a class="btn" href="https://blog.adatechschool.fr/" target="_blank">Lire</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">❓ FAQ</h2>
+        <p class="section-subtitle">Questions fréquentes</p>
+
+        <div class="faq-item">
+          <h4>Faut-il déjà savoir coder ?</h4>
+          <p>Pas du tout ! La plupart des ateliers sont conçus pour les débutantes. Que tu n'aies jamais écrit une ligne de code ou que tu sois déjà initiée, il y a des activités adaptées à tous les niveaux.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>C'est seulement pour les lycéennes ?</h4>
+          <p>Non, beaucoup d'activités sont ouvertes dès le collège. Certains événements accueillent même les plus jeunes. Regarde les détails de chaque activité pour connaître l'âge recommandé.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Comment participer ?</h4>
+          <p>Clique sur le bouton de l'activité qui t'intéresse pour t'inscrire directement sur le site de l'organisateur. Tu peux aussi nous contacter via le formulaire si tu as des questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">✉️ Contact</h2>
+        <p class="section-subtitle">Une question ? Écris-nous</p>
+        <div class="contact-box">
+          <form>
+            <input type="text" placeholder="Votre nom" />
+            <input type="email" placeholder="Votre email" />
+            <textarea placeholder="Votre message"></textarea>
+            <button class="btn" type="submit">Envoyer</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 DreamTech Girls — Tous droits réservés</p>
+    </footer>
+  </div>
+</body>
+</html>
